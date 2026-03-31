@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools:build_meta"
+
+[project]
+name = "memoize"
+version = "0.1.0"
+description = "memoize — passive command mastery via spaced repetition"
+requires-python = ">=3.13"
+dependencies = ["pyyaml", "websockets>=14.0", "pywebview>=6.1"]
+
+[project.scripts]
+memoize-server = "backend.server:main"
+memoize = "backend.hud:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-x -q"
+asyncio_mode = "auto"

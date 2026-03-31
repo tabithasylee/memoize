@@ -1,0 +1,13 @@
+- detect: ["cat", "grep"]
+  improvement: "grep directly on file"
+  description: "Pass filename to grep instead of piping cat"
+  example: "grep -rn 'pattern' ./src"
+  flags: "-r recursive · -i case-insensitive · -n line numbers"
+  tags: [generic]
+
+- detect: ["find . -name"]
+  improvement: "fd"
+  description: "Use fd for faster, friendlier file search (if installed)"
+  example: "fd -e py -t f . src/"
+  flags: "-e extension · -t type (f/d) · -H include hidden"
+  tags: [generic]

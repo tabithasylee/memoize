@@ -1,0 +1,13 @@
+- detect: ["docker build", "docker run"]
+  improvement: "docker compose up --build"
+  description: "Build and run with compose in one step"
+  example: "docker compose up --build -d"
+  flags: "--build rebuild images · -d detached mode"
+  tags: [docker]
+
+- detect: ["docker ps", "docker stop"]
+  improvement: "docker compose down"
+  description: "Stop and remove all compose services cleanly"
+  example: "docker compose down -v"
+  flags: "-v remove volumes · --remove-orphans clean up"
+  tags: [docker]

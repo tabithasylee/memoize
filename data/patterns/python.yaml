@@ -1,0 +1,13 @@
+- detect: ["python setup.py install"]
+  improvement: "pip install -e ."
+  description: "Editable install without legacy setup.py"
+  example: "pip install -e .[dev]"
+  flags: "-e editable · .[extras] include optional deps"
+  tags: [python]
+
+- detect: ["python -m pytest", "python pytest"]
+  improvement: "pytest"
+  description: "Invoke pytest directly from PATH"
+  example: "pytest -xvs tests/"
+  flags: "-x stop on first fail · -v verbose · -s show output"
+  tags: [python]

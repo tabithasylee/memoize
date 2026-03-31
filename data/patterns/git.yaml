@@ -1,0 +1,34 @@
+- detect: [git add, git commit]
+  improvement: git commit -am
+  description: Stage tracked files and commit in one step
+  example: "git commit -am 'fix: update config'"
+  flags: "-a (stage tracked) · -m 'msg'"
+  tags: [git]
+
+- detect: [git status]
+  improvement: git status -s
+  description: Compact status output — one line per file
+  example: git status -sb
+  flags: -s short · -b show branch
+  tags: [git]
+
+- detect: [git log]
+  improvement: git log --oneline --graph
+  description: Compact graph view of commit history
+  example: git log --oneline --graph --all
+  flags: --oneline brief · --graph branch tree · --all all refs
+  tags: [git]
+
+- detect: [git diff HEAD]
+  improvement: git diff --stat HEAD
+  description: Summary of changes rather than full diff
+  example: git diff --stat HEAD~3
+  flags: --stat diffstat · --name-only file list
+  tags: [git]
+
+- detect: [git branch, git checkout]
+  improvement: git switch
+  description: Modern branch switching command
+  example: git switch -c feature/my-branch
+  flags: -c create · -d detach HEAD
+  tags: [git]

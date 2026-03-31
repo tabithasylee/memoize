@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>memoize</title>
+  <link rel="stylesheet" href="hud.css">
+</head>
+<body id="hud-root" data-state="idle">
+
+  <!-- ASCII texture background — also the drag target -->
+  <div class="ascii-bg pywebview-drag-region" id="ascii-bg" aria-hidden="true">
+    <!-- ASCII content injected by JS based on state -->
+  </div>
+
+  <!-- Tip card — visible in TIP and TIP_HOVER states -->
+  <div class="tip-card" id="tip-card">
+    <!-- Type badge: [~] amber or [!] red -->
+    <span class="type-badge" id="type-badge"></span>
+
+    <!-- INSTEAD OF section -->
+    <div class="section instead-of-section" id="instead-of-section">
+      <span class="section-label">instead of</span>
+      <span class="cmd-raw" id="cmd-raw"></span>
+    </div>
+
+    <!-- DO section -->
+    <div class="section do-section">
+      <span class="section-label do-label">do</span>
+      <span class="cmd-do" id="cmd-do"></span>
+    </div>
+
+    <!-- Hover-expanded content — hidden initially, shown on hover -->
+    <div class="hover-section" id="hover-section">
+      <hr class="divider">
+      <p class="explanation" id="explanation"></p>
+      <p class="cmd-example" id="cmd-example"></p>
+      <p class="flags-line" id="flags-line"></p>
+      <hr class="divider">
+      <p class="stats-line" id="stats-line"></p>
+    </div>
+  </div>
+
+  <!-- Status bar — always visible at bottom -->
+  <div class="status-bar" id="status-bar">
+    <span class="dir-path" id="dir-path">~/term.</span>
+    <span class="punchline" id="punchline">JUST RELAXING...</span>
+  </div>
+
+  <!-- Level-up overlay — visible during LEVEL_UP_PEAK and LEVEL_UP_SETTLE -->
+  <div class="level-up-overlay" id="level-up-overlay">
+    <div class="level-num-wrap">
+      <span class="level-label">LEVEL</span>
+      <span class="level-num" id="level-num">1</span>
+    </div>
+  </div>
+
+</body>
+<script src="hud.js"></script>
+</html>

@@ -1,0 +1,13 @@
+- detect: ["terraform plan", "terraform apply"]
+  improvement: "terraform apply -auto-approve"
+  description: "Skip interactive approval in non-prod contexts"
+  example: "terraform apply -auto-approve -var-file=dev.tfvars"
+  flags: "-auto-approve skip prompt · -var-file variables file"
+  tags: [terraform]
+
+- detect: ["terraform destroy"]
+  improvement: "terraform destroy -target"
+  description: "Target specific resources to avoid full teardown"
+  example: "terraform destroy -target=aws_instance.web"
+  flags: "-target resource address · -auto-approve skip prompt"
+  tags: [terraform]

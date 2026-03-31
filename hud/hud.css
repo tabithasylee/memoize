@@ -1,0 +1,385 @@
+/* memoize — Complete Styles
+   Source: docs/superpowers/specs/2026-03-17-phase5-hud-design.md
+   ALL token values are LOCKED — do not change without design spec update.
+*/
+
+/* ---------------------------------------------------------------------------
+   @font-face declarations (MUST appear before :root and all layout rules)
+   Font files served via pywebview internal HTTP server from hud/fonts/ directory.
+   ---------------------------------------------------------------------------*/
+
+/* JetBrains Mono — weight 400 (regular) */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('fonts/jetbrains-mono-v13-latin-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+/* JetBrains Mono — weight 700 (bold) */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('fonts/jetbrains-mono-v13-latin-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Syne — weight 800 (extrabold, used for level number) */
+@font-face {
+  font-family: 'Syne';
+  src: url('fonts/syne-v22-latin-800.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Space Grotesk — weight 400 (regular) */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('fonts/space-grotesk-v16-latin-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Space Grotesk — weight 700 (bold, used for punchlines) */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('fonts/space-grotesk-v16-latin-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   ---------------------------------------------------------------------------*/
+:root {
+  /* Background */
+  --bg:          #0f1315;
+  --bg-idle:     #090e10;
+
+  /* Accent colors */
+  --amber:       #BC9400;
+  --red:         #EB4739;
+  --green-do:    #83BB68;
+
+  /* ASCII texture states */
+  --ascii-idle:   #0d2830;
+  --ascii-peak:   #6B5500;
+  --ascii-settle: #1A2010;
+
+  /* Text / UI colors */
+  --dim-path:     #1A4050;
+  --dim-very:     #1A4050;
+  --explanation:  #3E6040;
+  --divider:      #1E2E30;
+  --cmd-amber:    #5A5228;
+  --cmd-red:      #5A3028;
+
+  /* Level-up echo */
+  --lvl-echo:     #6B5000;
+  --settle-warm:  #2A3A18;
+  --amber-wash:   rgba(188,148,0,0.02);
+
+  /* Dimensions */
+  --w: 210px;
+  --h-collapsed: 80px;
+  --h-expanded:  164px;
+}
+
+/* ---------------------------------------------------------------------------
+   Reset / base
+   ---------------------------------------------------------------------------*/
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: var(--w);
+  height: var(--h-expanded);    /* 164px — always pre-sized; avoids OS window resize */
+  background: var(--bg);
+  overflow: hidden;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+}
+
+/* ---------------------------------------------------------------------------
+   ASCII background (drag region)
+   ---------------------------------------------------------------------------*/
+.ascii-bg {
+  position: absolute;
+  inset: 0;
+  color: var(--ascii-idle);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.5px;
+  line-height: 1.2;
+  white-space: pre;
+  overflow: hidden;
+  letter-spacing: 0;
+  z-index: 0;
+  transition: color 200ms ease;
+}
+
+/* ---------------------------------------------------------------------------
+   Status bar — always visible at bottom
+   ---------------------------------------------------------------------------*/
+.status-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  z-index: 10;
+  background: linear-gradient(to top, var(--bg) 60%, transparent);
+}
+
+.dir-path {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--dim-path);
+}
+
+.punchline {
+  font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--dim-very);
+  text-transform: uppercase;
+}
+
+.punchline.amber { color: var(--amber); }
+.punchline.red   { color: var(--red); }
+
+/* ---------------------------------------------------------------------------
+   Tip card layout — positioned in top 80px of the 164px window
+   ---------------------------------------------------------------------------*/
+.tip-card {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  padding: 4px 6px 20px;   /* bottom pad clears status bar */
+  z-index: 5;
+  cursor: pointer;
+}
+
+.type-badge {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+
+.type-badge.amber { color: var(--amber); }
+.type-badge.red   { color: var(--red); }
+
+.section { margin-bottom: 2px; }
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.5px;
+  color: var(--dim-path);
+  text-transform: uppercase;
+  display: block;
+}
+
+.do-label { color: var(--green-do); }
+
+.cmd-raw {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--cmd-amber);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 198px;
+}
+
+.cmd-raw.mistake { color: var(--cmd-red); }
+
+.cmd-do {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green-do);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 198px;
+}
+
+/* Hover state: allow wrapping for full content */
+body[data-state="tip-hover"] .cmd-raw,
+body[data-state="tip-hover"] .cmd-do {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* ---------------------------------------------------------------------------
+   Hover section — bottom 84px of the 164px window
+   ---------------------------------------------------------------------------*/
+.hover-section {
+  margin-top: 4px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--divider);
+  margin: 4px 0;
+}
+
+.explanation {
+  font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--explanation);
+  line-height: 1.3;
+}
+
+.stats-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.5px;
+  color: var(--dim-path);
+}
+
+/* ---------------------------------------------------------------------------
+   Level-up overlay
+   ---------------------------------------------------------------------------*/
+.level-up-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.level-num-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.level-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.level-num {
+  font-family: 'Syne', 'Impact', 'Arial Black', sans-serif;
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--amber);
+  line-height: 1;
+  animation: drop-in 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.lvl-echo {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-family: 'Syne', 'Impact', 'Arial Black', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--lvl-echo);
+}
+
+/* ---------------------------------------------------------------------------
+   Hover-detail elements (HUD-04)
+   ---------------------------------------------------------------------------*/
+.cmd-example {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: var(--green-do);
+  opacity: 0.55;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.flags-line {
+  font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 7.5px;
+  color: var(--dim-path);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------------------
+   Animations
+   ---------------------------------------------------------------------------*/
+@keyframes drop-in {
+  from { transform: translateY(-40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* Boot scan reveal — ASCII texture scans down from top (HUD-02) */
+@keyframes scan-reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0% 0); }
+}
+
+/* prefers-reduced-motion: skip all animations, jump to final state */
+@media (prefers-reduced-motion: reduce) {
+  .level-num { animation: none; }
+  .ascii-bg  { transition: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   State machine — body[data-state] attribute drives all visibility
+   ---------------------------------------------------------------------------*/
+
+/* BOOT: scan animation, content hidden (HUD-02) */
+body[data-state="boot"] .ascii-bg         { animation: scan-reveal 500ms ease-out forwards; }
+body[data-state="boot"] .tip-card         { display: none; }
+body[data-state="boot"] .level-up-overlay { display: none; }
+
+/* IDLE: tip hidden, level-up hidden */
+body[data-state="idle"] .tip-card         { display: none; }
+body[data-state="idle"] .level-up-overlay { display: none; }
+
+/* TIP (collapsed): tip visible, hover section hidden */
+body[data-state="tip"] .tip-card          { display: block; }
+body[data-state="tip"] .hover-section     { display: none; }
+body[data-state="tip"] .level-up-overlay  { display: none; }
+
+/* TIP_HOVER (expanded): tip + hover section visible */
+body[data-state="tip-hover"] .tip-card          { display: block; }
+body[data-state="tip-hover"] .hover-section     { display: block; }
+body[data-state="tip-hover"] .level-up-overlay  { display: none; }
+
+/* LEVEL_UP_PEAK: tip hidden, overlay visible as flex */
+body[data-state="level-up-peak"] .tip-card          { display: none; }
+body[data-state="level-up-peak"] .level-up-overlay  { display: flex; }
+
+/* LEVEL_UP_SETTLE: tip hidden, overlay visible as flex */
+body[data-state="level-up-settle"] .tip-card          { display: none; }
+body[data-state="level-up-settle"] .level-up-overlay  { display: flex; }
+
+/* ASCII color transitions per state */
+body[data-state="level-up-peak"] .ascii-bg   { color: var(--ascii-peak); }
+body[data-state="level-up-settle"] .ascii-bg { color: var(--ascii-settle); }
