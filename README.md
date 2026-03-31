@@ -82,15 +82,3 @@ Nothing gets redacted — the whole command is just dropped.
 | IPC | Unix socket (shell → backend), WebSocket (backend → HUD) |
 | HUD | pywebview 6.1+, vanilla JS/CSS |
 | Patterns | YAML |
-
-## Platform
-
-macOS and Linux. Windows mostly doesn't work — pywebview has a pythonnet compatibility issue on Python 3.14, and `asyncio.start_unix_server` isn't supported on Windows' ProactorEventLoop. The server falls back to WebSocket-only on Windows, but the full pipeline needs Unix sockets.
-
-## What's deliberately not here
-
-**Fish shell** — zsh first, fish later once the core is stable.
-
-**Live typing fuzzy-match** — post-v1, needs design work.
-
-**AI command generation** — this was an explicit no. The whole point is surfacing commands you already know; having a model hallucinate shell flags defeats that.
